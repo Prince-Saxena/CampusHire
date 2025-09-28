@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Connect - Placement Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/heroicons/2.0.18/24/outline/index.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-up {
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hidden { display: none !important; }
+        .show { display: block !important; }
+        
+        /* Modern button styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 15px -3px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* File upload styling */
+        .file-upload {
+            border: 2px dashed #d1d5db;
+            transition: all 0.3s ease;
+        }
+        
+        .file-upload:hover {
+            border-color: #667eea;
+            background-color: #f8faff;
+        }
+        
+        .file-upload.dragover {
+            border-color: #667eea;
+            background-color: #f0f4ff;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold gradient-bg bg-clip-text text-transparent">Campus Connect</h1>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="loginBtn" class="text-gray-700 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium">Login</button>
+                    <button id="registerBtn" class="btn-primary text-white px-4 py-2 rounded-lg text-sm font-medium">Register</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Landing Page -->
+    <div id="landingPage" class="fade-in">
+        <!-- Hero Section -->
+        <div class="gradient-bg text-white">
+            <div class="max-w-7xl mx-auto py-24 px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h1 class="text-5xl font-bold mb-6">Welcome to Campus Connect</h1>
+                    <p class="text-xl mb-8 opacity-90">Your gateway to internships and placements</p>
+                    <div class="space-x-4">
+                        <button id="heroLoginBtn" class="bg-white text-purple-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300">Get Started</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Why Choose Campus Connect?</h2>
+                    <p class="text-gray-600">Streamlined placement process for all stakeholders</p>
+                </div>
+                
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div class="text-center card-hover bg-gray-50 p-6 rounded-xl">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">For Students</h3>
+                        <p class="text-gray-600 text-sm">Upload resumes, track applications, and connect with recruiters</p>
+                    </div>
+                    
+                    <div class="text-center card-hover bg-gray-50 p-6 rounded-xl">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-green-100 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-4m-5 0H9m11 0a2 2 0 01-2 2H7a2 2 0 01-2-2m2 0V9a2 2 0 012-2h8a2 2 0 012 2v12a2 2 0 01-2 2H9a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">For Recruiters</h3>
+                        <p class="text-gray-600 text-sm">Post opportunities and discover talented candidates</p>
+                    </div>
+                    
+                    <div class="text-center card-hover bg-gray-50 p-6 rounded-xl">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-purple-100 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">For Placement Cell</h3>
+                        <p class="text-gray-600 text-sm">Manage placements and track student progress</p>
+                    </div>
+                    
+                    <div class="text-center card-hover bg-gray-50 p-6 rounded-xl">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-orange-100 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">Automated Communication</h3>
+                        <p class="text-gray-600 text-sm">Smart notifications via email and WhatsApp</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl max-w-md w-full p-8 slide-up">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900">Welcome Back</h2>
+                    <p class="text-gray-600 mt-2">Sign in to your account</p>
+                </div>
+                
+                <form id="loginForm">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">User Type</label>
+                        <select id="userType" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500">
+                            <option value="student">Student</option>
+                            <option value="recruiter">Recruiter</option>
+                            <option value="placement">Placement Cell</option>
+                            <option value="mentor">Mentor</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Email</label>
+                        <input type="email" id="loginEmail" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500" required>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Password</label>
+                        <input type="password" id="loginPassword" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500" required>
+                    </div>
+                    
+                    <button type="submit" class="w-full btn-primary text-white py-3 rounded-lg font-semibold mb-4">
+                        Sign In
+                    </button>
+                </form>
+                
+                <div class="text-center">
+                    <button id="showRegister" class="text-purple-600 hover:text-purple-700 text-sm">Don't have an account? Register</button>
+                    <button id="closeLogin" class="block mt-2 text-gray-500 hover:text-gray-700 text-sm">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl max-w-md w-full p-8 slide-up max-h-screen overflow-y-auto">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900">Create Account</h2>
+                    <p class="text-gray-600 mt-2">Join Campus Connect today</p>
+                </div>
+                
+                <form id="registerForm">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Full Name</label>
+                        <input type="text" id="regName" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Email</label>
+                        <input type="email" id="regEmail" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Phone Number</label>
+                        <input type="tel" id="regPhone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Branch</label>
+                        <select id="regBranch" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500" required>
+                            <option value="">Select Branch</option>
+                            <option value="cse">Computer Science</option>
+                            <option value="ece">Electronics & Communication</option>
+                            <option value="me">Mechanical Engineering</option>
+                            <option value="ce">Civil Engineering</option>
+                            <option value="ee">Electrical Engineering</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Year of Study</label>
+                        <select id="regYear" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500" required>
+                            <option value="">Select Year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Skills (comma separated)</label>
+                        <input type="text" id="regSkills" placeholder="e.g. JavaScript, Python, React" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500">
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Password</label>
+                        <input type="password" id="regPassword" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500" required>
+                    </div>
+                    
+                    <button type="submit" class="w-full btn-primary text-white py-3 rounded-lg font-semibold mb-4">
+                        Create Account
+                    </button>
+                </form>
+                
+                <div class="text-center">
+                    <button id="showLogin" class="text-purple-600 hover:text-purple-700 text-sm">Already have an account? Sign In</button>
+                    <button id="closeRegister" class="block mt-2 text-gray-500 hover:text-gray-700 text-sm">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="studentDashboard" class="hidden fade-in">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Student Dashboard</h1>
+                    <p class="text-gray-600 mt-1">Welcome back, <span id="studentName">John Doe</span></p>
+                </div>
+                <button id="logoutBtn" class="text-gray-600 hover:text-gray-900 px-4 py-2 rounded-lg border border-gray-300 hover:border-gray-400 transition duration-200">
+                    Logout
+                </button>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Profile Section -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-4">Profile Overview</h2>
+                        
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 mx-auto mb-4 bg-purple-100 rounded-full flex items-center justify-center">
+                                <span class="text-2xl font-bold text-purple-600" id="profileInitials">JD</span>
+                            </div>
+                            <h3 class="font-semibold text-lg" id="profileName">John Doe</h3>
+                            <p class="text-gray-600" id="profileBranch">Computer Science</p>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                <p class="text-gray-900" id="profileEmail">john@example.com</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                                <p class="text-gray-900" id="profilePhone">+91 9876543210</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Skills</label>
+                                <div class="flex flex-wrap gap-2" id="profileSkills">
+                                    <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">JavaScript</span>
+                                    <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Python</span>
+                                    <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">React</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="lg:col-span-2">
+                    <!-- Resume Upload Section -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-4">Resume Management</h2>
+                        
+                        <div id="resumeUploadSection">
+                            <div class="file-upload border-2 border-dashed rounded-lg p-8 text-center">
+                                <div class="mb-4">
+                                    <svg class="w-12 h-12 mx-auto text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                    </svg>
+                                </div>
+                                <p class="text-gray-600 mb-2">Drag and drop your resume here, or</p>
+                                <label class="bg-purple-600 text-white px-4 py-2 rounded-lg cursor-pointer hover:bg-purple-700 transition duration-200">
+                                    Browse Files
+                                    <input type="file" id="resumeInput" class="hidden" accept=".pdf,.docx,.txt">
+                                </label>
+                                <p class="text-xs text-gray-500 mt-2">Supported formats: PDF, DOCX, TXT</p>
+                            </div>
+                        </div>
+
+                        <div id="resumePreviewSection" class="hidden">
+                            <div class="border rounded-lg p-4 bg-green-50 border-green-200">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="font-semibold text-green-800">Resume Uploaded Successfully</h3>
+                                    <button id="changeResume" class="text-purple-600 hover:text-purple-700 text-sm">Change Resume</button>
+                                </div>
+                                <div class="mb-4">
+                                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm" id="resumeFileName">resume.pdf</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-900 mb-2">Extracted Text Preview:</h4>
+                                    <div class="bg-white border rounded p-4 text-sm text-gray-700 max-h-40 overflow-y-auto" id="resumeText">
+                                        <!-- Extracted text will appear here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Available Opportunities -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-4">Available Opportunities</h2>
+                        
+                        <div class="space-y-4" id="opportunitiesList">
+                            <!-- Opportunities will be loaded here -->
+                        </div>
+                        
+                        <div class="text-center py-8 text-gray-500" id="noOpportunities">
+                            <svg class="w-12 h-12 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m8 0V6a2 2 0 00-2 2H10a2 2 0 00-2-2V6m8 0H8m8 0l-.5.5M8 6l.5.5"></path>
+                            </svg>
+                            <p>No opportunities available at the moment</p>
+                            <p class="text-sm">Check back later for new postings</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Placement Cell Dashboard -->
+    <div id="placementDashboard" class="hidden fade-in">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Placement Cell Dashboard</h1>
+                    <p class="text-gray-600 mt-1">Manage internships and placement opportunities</p>
+                </div>
+                <button id="placementLogoutBtn" class="text-gray-600 hover:text-gray-900 px-4 py-2 rounded-lg border border-gray-300 hover:border-gray-400 transition duration-200">
+                    Logout
+                </button>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Post New Opportunity -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-xl shadow-lg p-6 sticky top-24">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-4">Post New Opportunity</h2>
+                        
+                        <form id="opportunityForm">
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Opportunity Type</label>
+                                <select id="oppType" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500" required>
+                                    <option value="">Select Type</option>
+                                    <option value="internship">Internship</option>
+                                    <option value="placement">Full-time Placement</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Company Name</label>
+                                <input type="text" id="oppCompany" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Role/Position</label>
+                                <input type="text" id="oppRole" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Stipend/Salary</label>
+                                <input type="text" id="oppStipend" placeholder="e.g. ₹15,000/month" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Location</label>
+                                <input type="text" id="oppLocation" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Skills Required</label>
+                                <textarea id="oppSkills" placeholder="e.g. JavaScript, React, Node.js" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500 h-20" required></textarea>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                                <textarea id="oppDescription" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500 h-24"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full btn-primary text-white py-2 rounded-lg font-semibold">
+                                Post Opportunity
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Posted Opportunities -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-xl font-semibold text-gray-900">Posted Opportunities</h2>
+                            <button id="sendNotifications" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition duration-200">
+                                <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                                </svg>
+                                Send Notifications
+                            </button>
+                        </div>
+                        
+                        <div class="space-y-4" id="postedOpportunities">
+                            <!-- Posted opportunities will appear here -->
+                        </div>
+                        
+                        <div class="text-center py-8 text-gray-500" id="noPosted">
+                            <svg class="w-12 h-12 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            <p>No opportunities posted yet</p>
+                            <p class="text-sm">Create your first posting using the form on the left</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl max-w-sm w-full p-6 slide-up text-center">
+                <div class="w-16 h-16 mx-auto mb-4 bg-green-100 rounded-full flex items-center justify-center">
+                    <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2" id="successTitle">Success!</h3>
+                <p class="text-gray-600 mb-4" id="successMessage">Operation completed successfully</p>
+                <button id="closeSuccess" class="btn-primary text-white px-6 py-2 rounded-lg font-medium">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl max-w-md w-full p-6 slide-up">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Send Notifications</h3>
+                    <p class="text-gray-600">Choose notification method</p>
+                </div>
+                
+                <div class="space-y-3 mb-6">
+                    <button id="sendEmail" class="w-full flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition duration-200">
+                        <svg class="w-5 h-5 mr-3 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        Send Email Notifications
+                    </button>
+                    
+                    <button id="sendWhatsapp" class="w-full flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition duration-200">
+                        <svg class="w-5 h-5 mr-3 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                        </svg>
+                        Send WhatsApp Messages
+                    </button>
+                </div>
+                
+                <div class="flex space-x-3">
+                    <button id="closeNotification" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition duration-200">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script>
+        // Global variables
+        let currentUser = null;
+        let opportunities = [];
+        let userProfiles = {};
+
+        // Sample data
+        const sampleOpportunities = [
+            {
+                id: 1,
+                type: 'internship',
+                company: 'TechCorp Solutions',
+                role: 'Frontend Developer Intern',
+                stipend: '₹20,000/month',
+                location: 'Bangalore',
+                skills: 'React, JavaScript, CSS, HTML',
+                description: 'Work on exciting web applications using modern technologies.',
+                postedDate: new Date().toLocaleDateString()
+            },
+            {
+                id: 2,
+                type: 'placement',
+                company: 'DataFlow Systems',
+                role: 'Software Engineer',
+                stipend: '₹8,00,000/year',
+                location: 'Hyderabad',
+                skills: 'Python, Django, PostgreSQL, AWS',
+                description: 'Build scalable backend systems for enterprise clients.',
+                postedDate: new Date().toLocaleDateString()
+            }
+        ];
+
+        const sampleResumeText = `
+JOHN DOE
+Software Developer
+
+CONTACT INFORMATION
+Email: john.doe@email.com
+Phone: +91 9876543210
+LinkedIn: linkedin.com/in/johndoe
+
+EDUCATION
+Bachelor of Technology in Computer Science
+XYZ University (2021-2025)
+CGPA: 8.5/10
+
+SKILLS
+Programming Languages: JavaScript, Python, Java, C++
+Web Technologies: React, Node.js, Express, HTML, CSS
+Databases: MongoDB, MySQL, PostgreSQL
+Tools: Git, Docker, AWS, Figma
+
+EXPERIENCE
+Frontend Developer Intern - ABC Company (Summer 2023)
+• Developed responsive web applications using React and TypeScript
+• Collaborated with design team to implement pixel-perfect UI components
+• Optimized application performance resulting in 30% faster load times
+
+PROJECTS
+E-commerce Website
+• Built full-stack e-commerce platform using MERN stack
+• Implemented payment gateway integration and user authentication
+• Deployed on AWS with CI/CD pipeline
+
+Task Management App
+• Created React-based task management application
+• Integrated with REST APIs for data persistence
+• Used Redux for state management
+
+CERTIFICATIONS
+• AWS Certified Cloud Practitioner
+• Google Analytics Certified
+• HackerRank JavaScript (Advanced)
+
+ACHIEVEMENTS
+• Winner of University Hackathon 2023
+• Published research paper on Machine Learning
+• Dean's List for academic excellence (2022-2023)
+        `.trim();
+
+        // DOM elements
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const successModal = document.getElementById('successModal');
+        const notificationModal = document.getElementById('notificationModal');
+        const landingPage = document.getElementById('landingPage');
+        const studentDashboard = document.getElementById('studentDashboard');
+        const placementDashboard = document.getElementById('placementDashboard');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            loadSampleData();
+        });
+
+        function initializeApp() {
+            // Modal controls
+            document.getElementById('loginBtn').addEventListener('click', showLogin);
+            document.getElementById('heroLoginBtn').addEventListener('click', showLogin);
+            document.getElementById('registerBtn').addEventListener('click', showRegister);
+            document.getElementById('showRegister').addEventListener('click', () => {
+                hideLogin();
+                showRegister();
+            });
+            document.getElementById('showLogin').addEventListener('click', () => {
+                hideRegister();
+                showLogin();
+            });
+            document.getElementById('closeLogin').addEventListener('click', hideLogin);
+            document.getElementById('closeRegister').addEventListener('click', hideRegister);
+            document.getElementById('closeSuccess').addEventListener('click', hideSuccess);
+            document.getElementById('closeNotification').addEventListener('click', hideNotification);
+
+            // Form submissions
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('registerForm').addEventListener('submit', handleRegister);
+            document.getElementById('opportunityForm').addEventListener('submit', handleOpportunityPost);
+
+            // Logout buttons
+            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+            document.getElementById('placementLogoutBtn').addEventListener('click', handleLogout);
+
+            // Resume upload
+            document.getElementById('resumeInput').addEventListener('change', handleResumeUpload);
+            document.getElementById('changeResume').addEventListener('click', () => {
+                document.getElementById('resumeUploadSection').classList.remove('hidden');
+                document.getElementById('resumePreviewSection').classList.add('hidden');
+            });
+
+            // Drag and drop
+            const fileUpload = document.querySelector('.file-upload');
+            fileUpload.addEventListener('dragover', handleDragOver);
+            fileUpload.addEventListener('dragleave', handleDragLeave);
+            fileUpload.addEventListener('drop', handleDrop);
+
+            // Notification buttons
+            document.getElementById('sendNotifications').addEventListener('click', showNotification);
+            document.getElementById('sendEmail').addEventListener('click', () => sendNotification('email'));
+            document.getElementById('sendWhatsapp').addEventListener('click', () => sendNotification('whatsapp'));
+        }
+
+        function loadSampleData() {
+            opportunities = [...sampleOpportunities];
+            updateOpportunityDisplays();
+        }
+
+        // Modal functions
+        function showLogin() {
+            loginModal.classList.remove('hidden');
+        }
+
+        function hideLogin() {
+            loginModal.classList.add('hidden');
+        }
+
+        function showRegister() {
+            registerModal.classList.remove('hidden');
+        }
+
+        function hideRegister() {
+            registerModal.classList.add('hidden');
+        }
+
+        function showSuccess(title, message) {
+            document.getElementById('successTitle').textContent = title;
+            document.getElementById('successMessage').textContent = message;
+            successModal.classList.remove('hidden');
+        }
+
+        function hideSuccess() {
+            successModal.classList.add('hidden');
+        }
+
+        function showNotification() {
+            notificationModal.classList.remove('hidden');
+        }
+
+        function hideNotification() {
+            notificationModal.classList.add('hidden');
+        }
+
+        // Authentication
+        function handleLogin(e) {
+            e.preventDefault();
+            const userType = document.getElementById('userType').value;
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            // Simulate login
+            currentUser = {
+                type: userType,
+                email: email,
+                name: userProfiles[email]?.name || 'User',
+                profile: userProfiles[email] || {}
+            };
+
+            hideLogin();
+            
+            if (userType === 'student') {
+                showStudentDashboard();
+            } else if (userType === 'placement') {
+                showPlacementDashboard();
+            } else {
+                showSuccess('Login Successful', `Welcome ${userType}! Dashboard coming soon.`);
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('regName').value,
+                email: document.getElementById('regEmail').value,
+                phone: document.getElementById('regPhone').value,
+                branch: document.getElementById('regBranch').value,
+                year: document.getElementById('regYear').value,
+                skills: document.getElementById('regSkills').value,
+                password: document.getElementById('regPassword').value
+            };
+
+            // Store user profile
+            userProfiles[formData.email] = formData;
+
+            hideRegister();
+            showSuccess('Registration Successful', 'Your account has been created successfully. You can now login.');
+            
+            // Clear form
+            document.getElementById('registerForm').reset();
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            landingPage.classList.remove('hidden');
+            studentDashboard.classList.add('hidden');
+            placementDashboard.classList.add('hidden');
+        }
+
+        // Dashboard functions
+        function showStudentDashboard() {
+            landingPage.classList.add('hidden');
+            placementDashboard.classList.add('hidden');
+            studentDashboard.classList.remove('hidden');
+            
+            // Update profile info
+            if (currentUser.profile.name) {
+                updateStudentProfile(currentUser.profile);
+            }
+            
+            updateOpportunityDisplays();
+        }
+
+        function showPlacementDashboard() {
+            landingPage.classList.add('hidden');
+            studentDashboard.classList.add('hidden');
+            placementDashboard.classList.remove('hidden');
+            
+            updateOpportunityDisplays();
+        }
+
+        function updateStudentProfile(profile) {
+            document.getElementById('studentName').textContent = profile.name;
+            document.getElementById('profileName').textContent = profile.name;
+            document.getElementById('profileEmail').textContent = profile.email;
+            document.getElementById('profilePhone').textContent = profile.phone;
+            document.getElementById('profileBranch').textContent = getBranchName(profile.branch);
+            
+            // Update initials
+            const initials = profile.name.split(' ').map(n => n[0]).join('').toUpperCase();
+            document.getElementById('profileInitials').textContent = initials;
+            
+            // Update skills
+            if (profile.skills) {
+                const skillsContainer = document.getElementById('profileSkills');
+                const skills = profile.skills.split(',').map(s => s.trim());
+                skillsContainer.innerHTML = skills.map(skill => 
+                    `<span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">${skill}</span>`
+                ).join('');
+            }
+        }
+
+        function getBranchName(branch) {
+            const branches = {
+                'cse': 'Computer Science',
+                'ece': 'Electronics & Communication',
+                'me': 'Mechanical Engineering',
+                'ce': 'Civil Engineering',
+                'ee': 'Electrical Engineering'
+            };
+            return branches[branch] || branch;
+        }
+
+        // Resume upload
+        function handleResumeUpload(e) {
+            const file = e.target.files[0];
+            if (file) {
+                processResumeFile(file);
+            }
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('dragover');
+        }
+
+        function handleDragLeave(e) {
+            e.currentTarget.classList.remove('dragover');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('dragover');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                processResumeFile(files[0]);
+            }
+        }
+
+        function processResumeFile(file) {
+            const allowedTypes = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'];
+            
+            if (!allowedTypes.includes(file.type)) {
+                alert('Please upload a PDF, DOCX, or TXT file.');
+                return;
+            }
+
+            // Simulate file processing
+            setTimeout(() => {
+                document.getElementById('resumeUploadSection').classList.add('hidden');
+                document.getElementById('resumePreviewSection').classList.remove('hidden');
+                document.getElementById('resumeFileName').textContent = file.name;
+                document.getElementById('resumeText').textContent = sampleResumeText;
+                
+                showSuccess('Resume Uploaded', 'Your resume has been uploaded and processed successfully!');
+            }, 1500);
+        }
+
+        // Opportunity management
+        function handleOpportunityPost(e) {
+            e.preventDefault();
+            
+            const opportunityData = {
+                id: opportunities.length + 1,
+                type: document.getElementById('oppType').value,
+                company: document.getElementById('oppCompany').value,
+                role: document.getElementById('oppRole').value,
+                stipend: document.getElementById('oppStipend').value,
+                location: document.getElementById('oppLocation').value,
+                skills: document.getElementById('oppSkills').value,
+                description: document.getElementById('oppDescription').value,
+                postedDate: new Date().toLocaleDateString()
+            };
+
+            opportunities.push(opportunityData);
+            updateOpportunityDisplays();
+            
+            // Clear form
+            document.getElementById('opportunityForm').reset();
+            
+            showSuccess('Opportunity Posted', 'The opportunity has been posted successfully!');
+        }
+
+        function updateOpportunityDisplays() {
+            updateStudentOpportunities();
+            updatePostedOpportunities();
+        }
+
+        function updateStudentOpportunities() {
+            const container = document.getElementById('opportunitiesList');
+            const noOpportunities = document.getElementById('noOpportunities');
+            
+            if (opportunities.length === 0) {
+                container.innerHTML = '';
+                noOpportunities.classList.remove('hidden');
+                return;
+            }
+            
+            noOpportunities.classList.add('hidden');
+            container.innerHTML = opportunities.map(opp => `
+                <div class="border border-gray-200 rounded-lg p-4 hover:border-purple-300 transition duration-200">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <h3 class="font-semibold text-lg text-gray-900">${opp.role}</h3>
+                            <p class="text-purple-600 font-medium">${opp.company}</p>
+                        </div>
+                        <span class="px-2 py-1 rounded text-xs font-medium ${opp.type === 'internship' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800'}">
+                            ${opp.type === 'internship' ? 'Internship' : 'Full-time'}
+                        </span>
+                    </div>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center text-sm text-gray-600">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                            </svg>
+                            ${opp.stipend}
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            ${opp.location}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <p class="text-sm font-medium text-gray-700 mb-1">Skills Required:</p>
+                        <p class="text-sm text-gray-600">${opp.skills}</p>
+                    </div>
+                    
+                    ${opp.description ? `<p class="text-sm text-gray-600 mb-4">${opp.description}</p>` : ''}
+                    
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-gray-500">Posted on ${opp.postedDate}</span>
+                        <button class="btn-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:shadow-lg transition duration-200">
+                            Apply Now
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updatePostedOpportunities() {
+            const container = document.getElementById('postedOpportunities');
+            const noPosted = document.getElementById('noPosted');
+            
+            if (opportunities.length === 0) {
+                container.innerHTML = '';
+                noPosted.classList.remove('hidden');
+                return;
+            }
+            
+            noPosted.classList.add('hidden');
+            container.innerHTML = opportunities.map(opp => `
+                <div class="border border-gray-200 rounded-lg p-4 bg-gray-50">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <h3 class="font-semibold text-lg text-gray-900">${opp.role}</h3>
+                            <p class="text-purple-600 font-medium">${opp.company}</p>
+                        </div>
+                        <div class="flex space-x-2">
+                            <span class="px-2 py-1 rounded text-xs font-medium ${opp.type === 'internship' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800'}">
+                                ${opp.type === 'internship' ? 'Internship' : 'Full-time'}
+                            </span>
+                            <button class="text-red-600 hover:text-red-800 text-sm" onclick="deleteOpportunity(${opp.id})">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-3 text-sm text-gray-600">
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                            </svg>
+                            ${opp.stipend}
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            ${opp.location}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <p class="text-sm font-medium text-gray-700 mb-1">Skills: </p>
+                        <p class="text-sm text-gray-600">${opp.skills}</p>
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-gray-500">Posted on ${opp.postedDate}</span>
+                        <div class="text-xs text-gray-500">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded">
+                                ${Math.floor(Math.random() * 50) + 10} Applications
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteOpportunity(id) {
+            if (confirm('Are you sure you want to delete this opportunity?')) {
+                opportunities = opportunities.filter(opp => opp.id !== id);
+                updateOpportunityDisplays();
+                showSuccess('Opportunity Deleted', 'The opportunity has been removed successfully.');
+            }
+        }
+
+        // Notification functions
+        function sendNotification(type) {
+            hideNotification();
+            
+            const messages = {
+                email: {
+                    title: 'Email Sent Successfully!',
+                    message: `Notification emails sent to ${Math.floor(Math.random() * 200) + 50} students about new opportunities.`
+                },
+                whatsapp: {
+                    title: 'WhatsApp Messages Sent!',
+                    message: `WhatsApp notifications sent to ${Math.floor(Math.random() * 150) + 30} students successfully.`
+                }
+            };
+            
+            const notification = messages[type];
+            showSuccess(notification.title, notification.message);
+        }
+
+        // Utility functions
+        function showPage(pageId) {
+            const pages = ['landingPage', 'studentDashboard', 'placementDashboard'];
+            pages.forEach(page => {
+                document.getElementById(page).classList.add('hidden');
+            });
+            document.getElementById(pageId).classList.remove('hidden');
+        }
+
+        // Add some demo interactions
+        document.addEventListener('click', function(e) {
+            if (e.target.textContent === 'Apply Now') {
+                e.preventDefault();
+                showSuccess('Application Submitted', 'Your application has been submitted successfully! You will be notified about the next steps via email.');
+            }
+        });
+
+        // Add smooth scrolling for better UX
+        document.documentElement.style.scrollBehavior = 'smooth';
+
+        // Add some loading animations
+        function showLoading(element) {
+            element.innerHTML = '<div class="flex justify-center items-center py-8"><div class="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600"></div></div>';
+        }
+
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                hideLogin();
+                hideRegister();
+                hideSuccess();
+                hideNotification();
+            }
+        });
+
+        // Enhance form validation
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function validatePhone(phone) {
+            const re = /^[+]?[\d\s\-()]{10,}$/;
+            return re.test(phone);
+        }
+
+        // Add real-time form validation
+        document.getElementById('regEmail').addEventListener('blur', function() {
+            if (!validateEmail(this.value)) {
+                this.classList.add('border-red-500');
+            } else {
+                this.classList.remove('border-red-500');
+            }
+        });
+
+        document.getElementById('regPhone').addEventListener('blur', function() {
+            if (!validatePhone(this.value)) {
+                this.classList.add('border-red-500');
+            } else {
+                this.classList.remove('border-red-500');
+            }
+        });
+
+        // Add search functionality for opportunities (placeholder)
+        function addSearchFunctionality() {
+            const searchHTML = `
+                <div class="mb-6">
+                    <div class="relative">
+                        <input type="text" id="opportunitySearch" placeholder="Search opportunities..." 
+                               class="w-full px-4 py-2 pl-10 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500">
+                        <svg class="w-5 h-5 absolute left-3 top-2.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+            `;
+            
+            // Add search to student opportunities section
+            const opportunitiesSection = document.querySelector('#studentDashboard .bg-white.rounded-xl.shadow-lg:last-child');
+            if (opportunitiesSection) {
+                const title = opportunitiesSection.querySelector('h2');
+                title.insertAdjacentHTML('afterend', searchHTML);
+            }
+        }
+
+        // Initialize search after DOM is loaded
+        setTimeout(addSearchFunctionality, 100);
+
+        // Add progress indicators
+        function addProgressIndicators() {
+            const studentSidebar = document.querySelector('#studentDashboard .lg\\:col-span-1 .bg-white');
+            if (studentSidebar) {
+                const progressHTML = `
+                    <div class="mt-6 pt-6 border-t border-gray-200">
+                        <h4 class="font-medium text-gray-900 mb-3">Profile Completion</h4>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Overall Progress</span>
+                                <span class="text-purple-600 font-medium">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-purple-600 to-blue-600 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center text-sm">
+                                <svg class="w-4 h-4 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span class="text-gray-600">Basic Information</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <svg class="w-4 h-4 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span class="text-gray-600">Skills Added</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <svg class="w-4 h-4 mr-2 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span class="text-gray-600">Resume Upload Pending</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                studentSidebar.insertAdjacentHTML('beforeend', progressHTML);
+            }
+        }
+
+        setTimeout(addProgressIndicators, 200);
+
+        // Add stats to placement dashboard
+        function addPlacementStats() {
+            const placementHeader = document.querySelector('#placementDashboard .flex.justify-between');
+            if (placementHeader && !document.getElementById('statsCards')) {
+                const statsHTML = `
+                    <div id="statsCards" class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                            <div class="w-12 h-12 mx-auto mb-3 bg-blue-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                            </div>
+                            <p class="text-2xl font-bold text-gray-900">1,234</p>
+                            <p class="text-sm text-gray-600">Total Students</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                            <div class="w-12 h-12 mx-auto mb-3 bg-green-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <p class="text-2xl font-bold text-gray-900">456</p>
+                            <p class="text-sm text-gray-600">Placed Students</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                            <div class="w-12 h-12 mx-auto mb-3 bg-purple-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-4m-5 0H9m11 0a2 2 0 01-2 2H7a2 2 0 01-2-2m2 0V9a2 2 0 012-2h8a2 2 0 012 2v12a2 2 0 01-2 2H9a2 2 0 01-2-2z"></path>
+                                </svg>
+                            </div>
+                            <p class="text-2xl font-bold text-gray-900">${opportunities.length}</p>
+                            <p class="text-sm text-gray-600">Active Opportunities</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                            <div class="w-12 h-12 mx-auto mb-3 bg-orange-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                </svg>
+                            </div>
+                            <p class="text-2xl font-bold text-gray-900">87%</p>
+                            <p class="text-sm text-gray-600">Placement Rate</p>
+                        </div>
+                    </div>
+                `;
+                placementHeader.insertAdjacentHTML('afterend', statsHTML);
+            }
+        }
+
+        setTimeout(addPlacementStats, 300);
+
+        // Add quick actions to student dashboard
+        function addQuickActions() {
+            const resumeSection = document.querySelector('#studentDashboard .bg-white.rounded-xl.shadow-lg');
+            if (resumeSection && !document.getElementById('quickActions')) {
+                const quickActionsHTML = `
+                    <div id="quickActions" class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-4">Quick Actions</h2>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <button class="p-4 border border-gray-200 rounded-lg hover:border-purple-300 hover:bg-purple-50 transition duration-200 text-center">
+                                <svg class="w-6 h-6 mx-auto mb-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                <span class="text-sm font-medium text-gray-700">Update Profile</span>
+                            </button>
+                            
+                            <button class="p-4 border border-gray-200 rounded-lg hover:border-purple-300 hover:bg-purple-50 transition duration-200 text-center">
+                                <svg class="w-6 h-6 mx-auto mb-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                                <span class="text-sm font-medium text-gray-700">View Applications</span>
+                            </button>
+                            
+                            <button class="p-4 border border-gray-200 rounded-lg hover:border-purple-300 hover:bg-purple-50 transition duration-200 text-center">
+                                <svg class="w-6 h-6 mx-auto mb-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a1 1 0 011-1h6a1 1 0 011 1v4h3a1 1 0 011 1v8a1 1 0 01-1 1H5a1 1 0 01-1-1V8a1 1 0 011-1h3z"></path>
+                                </svg>
+                                <span class="text-sm font-medium text-gray-700">Practice Tests</span>
+                            </button>
+                            
+                            <button class="p-4 border border-gray-200 rounded-lg hover:border-purple-300 hover:bg-purple-50 transition duration-200 text-center">
+                                <svg class="w-6 h-6 mx-auto mb-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path>
+                                </svg>
+                                <span class="text-sm font-medium text-gray-700">Messages</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                resumeSection.insertAdjacentHTML('beforebegin', quickActionsHTML);
+            }
+        }
+
+        setTimeout(addQuickActions, 400);
+
+        // Add recent activity feed
+        function addRecentActivity() {
+            const studentSidebar = document.querySelector('#studentDashboard .lg\\:col-span-1');
+            if (studentSidebar && !document.getElementById('recentActivity')) {
+                const activityHTML = `
+                    <div id="recentActivity" class="bg-white rounded-xl shadow-lg p-6 mt-8">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-4">Recent Activity</h2>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-green-500 rounded-full mt-2"></div>
+                                <div>
+                                    <p class="text-sm text-gray-900">Profile updated successfully</p>
+                                    <p class="text-xs text-gray-500">2 hours ago</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                                <div>
+                                    <p class="text-sm text-gray-900">New opportunity: Frontend Developer at TechCorp</p>
+                                    <p class="text-xs text-gray-500">5 hours ago</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-purple-500 rounded-full mt-2"></div>
+                                <div>
+                                    <p class="text-sm text-gray-900">Application reminder: Software Engineer position</p>
+                                    <p class="text-xs text-gray-500">1 day ago</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-orange-500 rounded-full mt-2"></div>
+                                <div>
+                                    <p class="text-sm text-gray-900">Interview scheduled with DataFlow Systems</p>
+                                    <p class="text-xs text-gray-500">2 days ago</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full mt-4 text-purple-600 hover:text-purple-700 text-sm font-medium">
+                            View All Activity
+                        </button>
+                    </div>
+                `;
+                studentSidebar.insertAdjacentHTML('beforeend', activityHTML);
+            }
+        }
+
+        setTimeout(addRecentActivity, 500);
+
+        console.log('Campus Connect Portal initialized successfully! 🎓');
+    </script>
+</body>
+</html>
